@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.assignment.HassetDemo&apos; to &apos;HashsetDemo&apos;&#x0D;&#x0A;- Original project: &apos;Core_java&apos;&#x0D;&#x0A;- Original element: &apos;com.assignment.HassetDemo&apos;&#x0D;&#x0A;- Renamed element: &apos;com.assignment.HashsetDemo&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;HassetDemo&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;com.assignment{HassetDemo.java[HassetDemo" matchStrategy="1" name="HashsetDemo" qualified="false" references="true" similarDeclarations="false" stamp="1771820063433" textual="false" version="1.0"/>
+</session>

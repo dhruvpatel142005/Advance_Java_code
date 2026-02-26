@@ -1,0 +1,13 @@
+package com.utill;
+import java.sql.Connection;
+
+public class StudentUtill {
+
+	public static Connection getconnection()
+	{
+		Connection conn=null;
+		try {
+			Class.forName("")
+		} catch (Exception e) {e.printStackTrace();}
+	}
+}

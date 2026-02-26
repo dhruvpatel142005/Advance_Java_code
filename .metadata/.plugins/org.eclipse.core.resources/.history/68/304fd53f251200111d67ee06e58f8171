@@ -1,0 +1,34 @@
+package com.controller;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+import com.bean.EmpBean;
+import com.dao.EmpDao;
+
+@WebServlet("/SignUpController")
+public class SignUpController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+ 
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String action=request.getParameter("action");
+		if(action.equalsIgnoreCase("SignUp"))
+		{
+			EmpBean e=new EmpBean();
+			e.setFname(request.getParameter("fname"));
+			e.setLname(request.getParameter("lname"));
+			e.setEmail(request.getParameter("email"));
+			e.setMobile(Integer.parseInt(request.getParameter("mobile")));
+			e.setAddress(request.getParameter("address"));
+			e.setPassword(request.getParameter("password"));
+			
+			EmpDao.getConnection(e);
+			response.sendRedirect("login.jsp");
+		}
+	}
+
+}

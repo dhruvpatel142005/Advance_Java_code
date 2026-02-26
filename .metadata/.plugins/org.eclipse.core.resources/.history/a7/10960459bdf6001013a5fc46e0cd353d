@@ -1,0 +1,19 @@
+import java.util.Scanner;
+
+public class Whileloop {
+	public static void main(String[] args) {
+		int i,sum=0,num;
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter Number : ");
+		num=sc.nextInt();
+		
+		
+		
+		while(num>0)
+		{
+			sum = sum-num;
+			sum++;
+		}
+		System.out.println(sum);
+	}
+}

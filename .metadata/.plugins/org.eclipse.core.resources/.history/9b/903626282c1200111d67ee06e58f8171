@@ -1,0 +1,79 @@
+package com.controller;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+import com.bean.EmpBean;
+import com.dao.EmpDao;
+
+@WebServlet("/SignUpController")
+public class SignUpController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+ 
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String action=request.getParameter("action");
+		if(action.equalsIgnoreCase("SignUp"))
+		{
+			EmpBean e=new EmpBean();
+			
+			String fname=request.getParameter("fname");
+			String lname=request.getParameter("lname");
+			String email=request.getParameter("Email");
+			String mobile=request.getParameter("mobile");
+			String address=request.getParameter("address");
+			String password=request.getParameter("password");
+			
+			
+//			e.setFname(request.getParameter("fname"));
+//			e.setLname(request.getParameter("lname"));
+//			e.setEmail(request.getParameter("email"));
+//			e.setMobile(Long.parseLong(request.getParameter("mobile")));
+//			e.setAddress(request.getParameter("address"));
+//			e.setPassword(request.getParameter("password"));
+			
+			if(fname==null || fname.trim().isEmpty())
+			{
+				request.setAttribute("err", "Please Enter First Name");
+				request.getRequestDispatcher("signup.jsp").forward(request, response);
+			}
+			if(lname==null || lname.trim().isEmpty())
+			{
+				request.setAttribute("err", "Please Enter Last Name");
+				request.getRequestDispatcher("signup.jsp").forward(request, response);
+			}
+			if(email==null || email.trim().isEmpty())
+			{
+				if(!email.matches("\"^[A-Za-z0-9+_.-]+@(.+)$\""))
+				{
+					request.setAttribute("err", "Please Enter Email in Proper Formate.");
+					request.getRequestDispatcher("signup.jsp").forward(request, response);
+				}
+				request.setAttribute("err", "Please Enter Email Id");
+				request.getRequestDispatcher("signup.jsp").forward(request, response);
+			}
+			if(address==null || address.isEmpty())
+			{
+				request.setAttribute("err", "Please Enter Address");
+				request.getRequestDispatcher("signup.jsp").forward(request, response);
+			}
+			if(mobile==null)
+			{
+				if(!mobile.matches("\\d{10}"))
+				{
+					request.setAttribute("err", "Please Enter Email in Proper Formate.");
+					request.getRequestDispatcher("signup.jsp").forward(request, response);
+				}
+				request.setAttribute("err", "Please Enter Email Id");
+				request.getRequestDispatcher("signup.jsp").forward(request, response);
+			}
+			
+			EmpDao.getConnection(e);
+			response.sendRedirect("login.jsp");
+		}
+	}
+
+}

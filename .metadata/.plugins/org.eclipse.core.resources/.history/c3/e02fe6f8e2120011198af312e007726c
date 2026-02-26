@@ -1,0 +1,169 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Patel Enterprise | Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #5f2c82, #49a09d, #ff6a88);
+    background-size:300% 300%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:520px;
+    padding:45px;
+    border-radius:30px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    color:white;
+}
+
+.card h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.profile-field{
+    margin-bottom:18px;
+}
+
+.profile-field label{
+    font-size:14px;
+    display:block;
+    margin-bottom:6px;
+    opacity:0.9;
+}
+
+.profile-field input,
+.profile-field textarea{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:14px;
+    outline:none;
+    font-size:14px;
+    background: rgba(255,255,255,0.9);
+    color:#333;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus{
+    box-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+textarea{
+    resize:none;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+}
+
+.btn{
+    padding:12px 28px;
+    border:none;
+    border-radius:16px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.4s ease;
+    text-decoration:none;
+    color:white;
+}
+
+/* Home Button */
+.home-btn{
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+
+.home-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(91,134,229,0.5);
+}
+
+/* Update Button */
+.update-btn{
+    background: linear-gradient(135deg, #ff512f, #f09819);
+}
+
+.update-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(255,81,47,0.5);
+}
+
+@media(max-width:550px){
+    .card{
+        width:90%;
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Patel Enterprise Profile</h2>
+
+    <div class="profile-field">
+        <label>First Name</label>
+        <input type="text" placeholder="First Name">
+    </div>
+
+    <div class="profile-field">
+        <label>Last Name</label>
+        <input type="text" placeholder="Last Name">
+    </div>
+
+    <div class="profile-field">
+        <label>Email</label>
+        <input type="email" placeholder="Email">
+    </div>
+
+    <div class="profile-field">
+        <label>Mobile</label>
+        <input type="tel" placeholder="Mobile Number">
+    </div>
+
+    <div class="profile-field">
+        <label>Address</label>
+        <textarea rows="2" placeholder="Address"></textarea>
+    </div>
+
+    <div class="btn-group">
+        <a href="profile.jsp" class="btn home-btn">Home</a>
+        <button class="btn update-btn">Update</button>
+    </div>
+
+</div>
+
+</body>
+</html>

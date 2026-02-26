@@ -1,0 +1,41 @@
+package com.controller;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import com.bean.StudentBean;
+import com.dao.StudentDao;
+
+@WebServlet("/StudentController")
+public class StudentController extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+
+        String action = request.getParameter("action");
+
+        if(action != null && action.equalsIgnoreCase("register")) {
+
+            StudentBean s = new StudentBean();
+            s.setFirst_name(request.getParameter("fname"));
+            s.setLast_name(request.getParameter("lname"));
+            s.setEmail(request.getParameter("email"));
+            s.setAddress(request.getParameter("address"));
+            s.setMobile(Long.parseLong(request.getParameter("mobile")));
+            s.setPassword(request.getParameter("password"));
+
+            StudentDao.insertstudent(s);
+
+            response.sendRedirect("show.jsp");
+        }
+        else if(action.equalsIgnoreCase("delete"))
+        {
+        	int sid= Integer.parseInt(request.getParameter("student_id"));
+        	StudentDao.deletestudent(sid);
+        }
+    }
+}

@@ -1,0 +1,60 @@
+1:41:12 Microsoft.Shutdown.TabStripModel.CloseTabs
+1:41:12 Microsoft.Shutdown.TabStripModel.CloseTabs_EdgeBeforeClosingAllTabs
+1:41:12 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl
+1:41:12 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_TabClosable
+1:41:12 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosingAll
+1:41:12 Microsoft.Shutdown.TabStripModel.CloseWebContentses
+1:41:12 Microsoft.Shutdown.TabStripModel.CloseWebContentses_FastShutdown
+1:41:12 Microsoft.Shutdown.TabStripModel.ShouldRunUnloadListenerBeforeClosing_false
+1:41:12 Tab35 RenderProcessGone
+1:41:12 Microsoft.UnloadController.ClearUnloadState
+1:41:12 Microsoft.Shutdown.TabStripModel.RunUnloadListenerBeforeClosing_false
+1:41:12 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosedAll
+1:41:12 Microsoft.Shutdown.TabStripModel.SendDetachWebContentsNotifications
+1:41:12 Microsoft.UnloadController.ClearUnloadState
+1:41:12 Browser35 Close Tab35 at 0
+1:41:12 Tab35 WebContentsDestroyed
+1:41:12 Microsoft.UnloadController.TabStripEmpty
+1:41:12 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+1:41:12 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+1:41:12 Microsoft.Shutdown.OnWindowClosing
+1:41:12 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+1:41:12 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+1:41:12 Microsoft.Shutdown.OnWindowClosing_MaybeClearBrowsingDataOnExit
+1:41:12 Microsoft.Shutdown.OnWindowClosing_ClearBrowsingDataOnExitNotInProgress
+1:41:12 Microsoft.Shutdown.OnWindowClosingPostClearBrowsingData_NoBrowsingDataCleared
+1:41:12 Widget Closed: BrowserWidget
+1:41:12 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+1:41:12 Microsoft.Shutdown.OnWindowClosing
+1:41:12 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
+1:41:12 Microsoft.Browser_Removed
+1:45:00 Microsoft.NewBrowser_Popup
+1:45:00 Microsoft.BrowserList.AddBrowser
+1:45:00 Browser36 Insert active Tab36 at 0
+1:45:00 Tab36 StartNav339 #auto_toplevel
+1:45:00 Tab36 StartNav340 #typed
+1:45:00 Tab36 StartNav341 #typed
+1:45:00 Tab36 FinishNav339
+1:45:00 Tab36 PageLoad
+1:45:00 Tab36 FinishNav340
+1:45:00 Tab36 PageLoad
+1:45:00 Tab36 FinishNav341
+1:45:00 Tab36 PageLoad
+1:45:02 Tab36 StartNav342 #typed
+1:45:02 Tab36 FinishNav342
+1:45:02 Tab36 PageLoad
+1:45:04 Tab36 StartNav343 #typed
+1:45:04 Tab36 FinishNav343
+1:45:04 Tab36 PageLoad
+1:45:06 Tab36 StartNav344 #typed
+1:45:06 Tab36 FinishNav344
+1:45:06 Tab36 PageLoad
+1:45:11 Tab36 StartNav345 #typed
+1:45:11 Tab36 FinishNav345
+1:45:11 Tab36 PageLoad
+1:45:13 Tab36 StartNav346 #typed
+1:45:13 Tab36 FinishNav346
+1:45:13 Tab36 PageLoad
+1:45:15 Tab36 StartNav347 #typed
+1:45:15 Tab36 FinishNav347
+1:45:15 Tab36 PageLoad

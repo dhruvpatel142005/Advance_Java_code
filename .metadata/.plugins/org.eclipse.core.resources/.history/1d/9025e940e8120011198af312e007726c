@@ -1,0 +1,33 @@
+package com.controller;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.awt.Desktop.Action;
+import java.io.IOException;
+
+import com.bean.EmpBean;
+
+@WebServlet("/ProfileController")
+public class ProfileController extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+  
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String action =request.getParameter("action");
+		
+		if(action.equalsIgnoreCase("update"))
+		{
+			EmpBean e=new EmpBean();
+			e.setEid(Integer.parseInt(request.getParameter("eid")));
+            s.setfname(request.getParameter("fname"));
+            s.setlname(request.getParameter("lname"));
+            s.setEmail(request.getParameter("email"));
+            s.setAddress(request.getParameter("address"));
+            s.setMobile(Long.parseLong(request.getParameter("mobile")));
+		}
+	}
+
+}

@@ -1,0 +1,15 @@
+
+public class Ifelse {
+	public static void main(String[] args) {
+		String name = "Dhruv Patel ";
+		if(name.equals("Dhruv Patel "))
+		
+			System.out.println("This is correct.");
+		
+		else
+		
+			System.out.println("This is incorrect.");
+		
+	}
+
+}

@@ -1,0 +1,27 @@
+package com.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.function.Predicate;
+
+import com.bean.Student;
+import com.utilitiyconnections.StudentUtil;
+
+public class StudentDao {
+	public static void insertstudent(Student s)
+	{
+		try {
+			Connection conn=StudentUtil.getconnection();
+			String string="insert into student(first_name,last_name,email,mobile,address,password) value(?,?,?,?,?,?)";
+			PreparedStatement pst=conn.prepareStatement(string);
+			pst.setString(1,s.getFname());
+			pst.setString(2,s.getLname());
+			pst.setString(3,s.getEmail());
+			pst.setLong(4,s.getmobile());
+			pst.setString(5,s.getAddress());
+			pst.setString(6,s.getPassword());
+			pst.executeUpdate();
+			
+		} catch (Exception e) {e.printStackTrace();}
+	}
+}

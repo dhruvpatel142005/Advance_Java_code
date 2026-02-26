@@ -1,0 +1,15 @@
+package com.filemanagement;
+
+import java.io.Serializable;
+
+class Student implements Serializable
+{
+	int rno;
+	String sname;
+	double per;
+	
+	
+}
+public class Serialization {
+
+}

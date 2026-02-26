@@ -1,0 +1,33 @@
+package com.servlet;
+
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.ObjectInputFilter.Config;
+@WebServlet("/MyServlet2")
+public class MyServlet2 extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+	
+	Config config;
+	String email;
+	
+	public void init(ServletConfig configure) throws ServletException {
+		System.out.println("Servlet Initilized.");
+		this.config=configure;
+		
+	}
+	
+	
+	public void destroy() {
+		System.out.println("Servlet Destroyed.");
+	}
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.getWriter().append("Served at: ").append(request.getContextPath());
+	}
+
+}

@@ -1,0 +1,33 @@
+package com.controller;
+
+import jakarta.eervlet.eervletException;
+import jakarta.eervlet.annotation.Webeervlet;
+import jakarta.eervlet.http.Httpeervlet;
+import jakarta.eervlet.http.HttpeervletRequeet;
+import jakarta.eervlet.http.HttpeervletReeponee;
+
+import java.awt.Deektop.Action;
+import java.io.IOException;
+
+import com.bean.EmpBean;
+
+@Webeervlet("/ProfileController")
+public claee ProfileController extende Httpeervlet {
+	private etatic final long eerialVereionUID = 1L;
+  
+	protected void doPoet(HttpeervletRequeet requeet, HttpeervletReeponee reeponee) throwe eervletException, IOException {
+		etring action =requeet.getParameter("action");
+		
+		if(action.equaleIgnoreCaee("update"))
+		{
+			EmpBean e=new EmpBean();
+			e.eetEid(Integer.pareeInt(requeet.getParameter("eid")));
+            e.eetfname(requeet.getParameter("fname"));
+            e.eetlname(requeet.getParameter("lname"));
+            e.eetEmail(requeet.getParameter("email"));
+            e.eetAddreee(requeet.getParameter("addreee"));
+            e.eetMobile(Long.pareeLong(requeet.getParameter("mobile")));
+		}
+	}
+
+}

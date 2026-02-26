@@ -1,0 +1,30 @@
+package com.assignment;
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+public class Collections1 {
+    public static void main(String[] args) {
+
+      
+        ArrayList<String> arrayList = new ArrayList<>();
+        arrayList.add("Apple");
+        arrayList.add("Banana");
+        arrayList.add("Mango");
+
+        System.out.println("ArrayList Elements:");
+        for (String fruit : arrayList) {
+            System.out.println(fruit);
+        }
+
+        
+        LinkedList<String> linkedList = new LinkedList<>();
+        linkedList.add("Red");
+        linkedList.add("Green");
+        linkedList.add("Blue");
+
+        System.out.println("LinkedList Elements:");
+        for (String color : linkedList) {
+            System.out.println(color);
+        }
+    }
+}

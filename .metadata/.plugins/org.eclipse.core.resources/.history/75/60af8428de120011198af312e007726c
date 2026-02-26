@@ -1,0 +1,128 @@
+<%@page import="com.bean.EmpBean"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Patel Enterprise | Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:500px;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    color:white;
+    text-align:center;
+}
+
+.container h1{
+    font-size:32px;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.container p{
+    font-size:16px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(221, 36, 118, 0.5);
+}
+
+.logout{
+    background: linear-gradient(135deg, #2193b0, #6dd5ed);
+}
+
+.logout:hover{
+    box-shadow:0 10px 25px rgba(33, 147, 176, 0.5);
+}
+
+@media(max-width:500px){
+    .container{
+        width:90%;
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+<%
+EmpBean e=null;
+if(session!=null)
+{
+	if(session.getAttribute("e")!=null)
+	{
+		e =(EmpBean)session.getAttribute("e");
+	}
+		
+	if(e == null){
+	    response.sendRedirect("login.jsp");
+	    return;
+	}
+}
+%>
+<div class="main-container">
+<h1>Welcome <%=e.getFname() %> <%= e.getLname()  %></h1>
+    <h3>Welcome to Patel Enterprise 🎉</h3>        
+    <p>Your account has been successfully logged in.</p>
+
+    <div class="btn-group">
+        <a href="profile.jsp" class="btn">Profile</a>
+        <a href="login.jsp" class="btn logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

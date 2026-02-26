@@ -1,0 +1,26 @@
+package com.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import com.bean.EmpBean;
+import com.util.EmpUtil;
+
+public class EmpDao {
+
+	public static void insertEmp(EmpBean e)
+	{
+		try {
+			Connection conn=EmpUtil.createConnecton();
+			String sql="insert into empdata (fname,lname,email,mobile,address,password) values(?,?,?,?,?,?)";
+			PreparedStatement pst=conn.prepareStatement(sql);
+			pst.setString(1,e.getFname());
+			pst.setString(2,e.getLname());
+			pst.setString(3,e.getEmail());
+			pst.setLong(4,e.getMobile());
+			pst.setString(5,e.getAddress());
+			pst.setString(6,e.getPassword());
+			pst.executeUpdate();
+		} catch (Exception e1) {e1.printStackTrace();}
+	}
+}
